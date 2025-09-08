@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>(*^▽^*)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+            background-color: #ffe6ea;
+            color: #8a0040;
+            padding: 20px;
+            text-align: center;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Ctext x='0' y='50' font-size='40' fill='rgba(255,153,187,0.2)'%3E🐮%3C/text%3E%3C/svg%3E"),
+                             url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Ctext x='0' y='50' font-size='40' fill='rgba(255,153,187,0.2)'%3E💰%3C/text%3E%3C/svg%3E");
+            background-repeat: repeat;
+            min-height: 100vh;
+        }
+        
+        .header {
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #ff1493;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #d81b60;
+        }
+        
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .panel {
+            flex: 1;
+            min-width: 350px;
+            max-width: 500px;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.3);
+            border: 3px solid #ff66a3;
+        }
+        
+        h2 {
+            color: #ff1493;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ff66a3;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+        
+        input[type="range"] {
+            width: 100%;
+            height: 15px;
+            -webkit-appearance: none;
+            background: #ffccdd;
+            border-radius: 10px;
+            outline: none;
+            margin: 15px 0;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: #ff1493;
+            cursor: pointer;
+        }
+        
+        .premium-options {
+            display: flex;
+            justify-content: space-between;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+        
+        .premium-option {
+            flex: 1;
+            min-width: 80px;
+            margin: 5px;
+            padding: 15px 5px;
+            background-color: #ffccdd;
+            border: 2px solid #ff66a3;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .premium-option:hover {
+            background-color: #ff99bb;
+            transform: translateY(-3px);
+        }
+        
+        .premium-option.selected {
+            background-color: #ff66a3;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+        }
+        
+        .results {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #ffecf2;
+            border-radius: 15px;
+            border: 2px dashed #ff66a3;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            font-size: 1.2rem;
+        }
+        
+        .result-value {
+            font-weight: bold;
+            color: #ff1493;
+        }
+        
+        .profit {
+            font-size: 1.5rem;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 2px solid #ff66a3;
+        }
+        
+        .slider-container {
+            margin: 20px 0;
+            padding: 15px;
+            background: #ffecf2;
+            border-radius: 15px;
+            border: 2px solid #ff66a3;
+        }
+        
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #d81b60;
+        }
+        
+        .emoji {
+            font-size: 1.5rem;
+            margin: 0 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .panel {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>欧气满满，付款即拿下！</h1>
+        <div class="subtitle">粉牛必备计算器</div>
+    </div>
+    
+    <div class="container">
+        <div class="panel">
+            <h2>买号成本计算</h2>
+            
+            <div class="input-group">
+                <label for="original-price">账号原价 (元):</label>
+                <input type="number" id="original-price" placeholder="请输入账号原价" min="0" value="100">
+            </div>
+            
+            <div class="input-group">
+                <label for="market-price">市场价 (元):</label>
+                <input type="number" id="market-price" placeholder="请输入市场价" min="0" value="150">
+            </div>
+            
+            <h3>选择加价比例:</h3>
+            <div class="premium-options">
+                <div class="premium-option" data-value="0">原价购买</div>
+                <div class="premium-option" data-value="0.2">加价20%</div>
+                <div class="premium-option" data-value="0.5">加价50%</div>
+                <div class="premium-option" data-value="0.8">加价80%</div>
+            </div>
+            
+            <div class="results">
+                <div class="result-item">
+                    <span>购买总成本:</span>
+                    <span class="result-value" id="total-cost">122 元</span>
+                </div>
+                
+                <div class="result-item">
+                    <span>卖出总收入:</span>
+                    <span class="result-value" id="total-income">135 元</span>
+                </div>
+                
+                <div class="result-item profit">
+                    <span>预计利润:</span>
+                    <span class="result-value" id="profit">13 元</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="panel">
+            <h2>卖号利润计算</h2>
+            
+            <div class="input-group">
+                <label for="list-price">标价 (元):</label>
+                <input type="number" id="list-price" placeholder="请输入标价" min="0" value="100">
+            </div>
+            
+            <div class="slider-container">
+                <label>价格调整滑块:</label>
+                <input type="range" id="price-slider" min="0.5" max="1.5" step="0.01" value="1.0">
+                <div class="slider-labels">
+                    <span>0.5倍</span>
+                    <span>当前: <span id="multiplier">1.0</span>倍</span>
+                    <span>1.5倍</span>
+                </div>
+                
+                <div class="result-item">
+                    <span>实际标价:</span>
+                    <span class="result-value" id="actual-price">100 元</span>
+                </div>
+                
+                <div class="result-item">
+                    <span>平台手续费 (10%):</span>
+                    <span class="result-value" id="platform-fee">10 元</span>
+                </div>
+                
+                <div class="result-item profit">
+                    <span>实际到手:</span>
+                    <span class="result-value" id="final-income">90 元</span>
+                </div>
+            </div>
+            
+            <div class="results">
+                <div class="result-item">
+                    <span>买入成本:</span>
+                    <span class="result-value" id="buy-cost">0 元</span>
+                </div>
+                
+                <div class="result-item profit">
+                    <span>卖出利润:</span>
+                    <span class="result-value" id="sell-profit">0 元</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 左侧面板元素
+            const originalPriceInput = document.getElementById('original-price');
+            const marketPriceInput = document.getElementById('market-price');
+            const premiumOptions = document.querySelectorAll('.premium-option');
+            const totalCostElement = document.getElementById('total-cost');
+            const totalIncomeElement = document.getElementById('total-income');
+            const profitElement = document.getElementById('profit');
+            
+            // 右侧面板元素
+            const listPriceInput = document.getElementById('list-price');
+            const priceSlider = document.getElementById('price-slider');
+            const multiplierElement = document.getElementById('multiplier');
+            const actualPriceElement = document.getElementById('actual-price');
+            const platformFeeElement = document.getElementById('platform-fee');
+            const finalIncomeElement = document.getElementById('final-income');
+            const buyCostElement = document.getElementById('buy-cost');
+            const sellProfitElement = document.getElementById('sell-profit');
+            
+            let selectedPremium = 0;
+            
+            // 设置默认选中的加价选项
+            premiumOptions[0].classList.add('selected');
+            
+            // 添加加价选项的点击事件
+            premiumOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // 移除之前的选择
+                    premiumOptions.forEach(opt => opt.classList.remove('selected'));
+                    // 设置当前选择
+                    this.classList.add('selected');
+                    selectedPremium = parseFloat(this.getAttribute('data-value'));
+                    calculateBuyProfit();
+                });
+            });
+            
+            // 为输入框添加输入事件
+            originalPriceInput.addEventListener('input', calculateBuyProfit);
+            marketPriceInput.addEventListener('input', calculateBuyProfit);
+            listPriceInput.addEventListener('input', updateSellProfit);
+            
+            // 滑块事件
+            priceSlider.addEventListener('input', updateSellProfit);
+            
+            // 初始化计算
+            calculateBuyProfit();
+            updateSellProfit();
+            
+            // 计算购买利润函数
+            function calculateBuyProfit() {
+                const originalPrice = parseFloat(originalPriceInput.value) || 0;
+                const marketPrice = parseFloat(marketPriceInput.value) || 0;
+                
+                // 计算购买成本
+                const reservationFee = originalPrice * 0.1; // 10%公示期预定费
+                const wechatFee = 2; // 2元微信渠道费
+                const premiumFee = originalPrice * selectedPremium; // 加价抽签费用
+                
+                const totalCost = originalPrice + reservationFee + wechatFee + premiumFee;
+                
+                // 计算卖出收入
+                const platformFee = marketPrice * 0.1; // 10%平台手续费
+                const totalIncome = marketPrice - platformFee;
+                
+                // 计算利润
+                const profit = totalIncome - totalCost;
+                
+                // 更新显示
+                totalCostElement.textContent = totalCost.toFixed(2) + ' 元';
+                totalIncomeElement.textContent = totalIncome.toFixed(2) + ' 元';
+                profitElement.textContent = profit.toFixed(2) + ' 元';
+                
+                // 设置利润颜色
+                if (profit > 0) {
+                    profitElement.style.color = '#ff1493';
+                } else {
+                    profitElement.style.color = '#ff4d4d';
+                }
+                
+                // 更新右侧面板的买入成本
+                buyCostElement.textContent = totalCost.toFixed(2) + ' 元';
+                updateSellProfit();
+            }
+            
+            // 计算卖出利润函数
+            function updateSellProfit() {
+                const listPrice = parseFloat(listPriceInput.value) || 0;
+                const multiplier = parseFloat(priceSlider.value);
+                
+                // 计算实际标价
+                const actualPrice = listPrice * multiplier;
+                
+                // 计算平台手续费和实际到手
+                const platformFee = actualPrice * 0.1;
+                const finalIncome = actualPrice - platformFee;
+                
+                // 计算卖出利润（需要左侧面板的买入成本）
+                const buyCost = parseFloat(buyCostElement.textContent) || 0;
+                const sellProfit = finalIncome - buyCost;
+                
+                // 更新显示
+                multiplierElement.textContent = multiplier.toFixed(2);
+                actualPriceElement.textContent = actualPrice.toFixed(2) + ' 元';
+                platformFeeElement.textContent = platformFee.toFixed(2) + ' 元';
+                finalIncomeElement.textContent = finalIncome.toFixed(2) + ' 元';
+                sellProfitElement.textContent = sellProfit.toFixed(2) + ' 元';
+                
+                // 设置利润颜色
+                if (sellProfit > 0) {
+                    sellProfitElement.style.color = '#ff1493';
+                } else {
+                    sellProfitElement.style.color = '#ff4d4d';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
